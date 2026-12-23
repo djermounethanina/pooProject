@@ -9,14 +9,14 @@ public class Steganographie {
 
 	public static final String TAG = "TAG"; // notre tag
 
-	public static BufferedImage cacherTexte(BufferedImage pixels, String texte) throws IncorrectArgument {
+	public static BufferedImage cacherTexte(BufferedImage pixels, String texte) throws ArgumentIncorrect {
 		int NbPixels = pixels.getWidth() * pixels.getHeight(); // nombre total des pixels de limage
 		int max = NbPixels - TAG.length();// max de pixels ou mettre texte
 		if (texte.length() > max) {
-			throw new IncorrectArgument("Texte trop long "); // check if texte can fit in image or not
+			throw new ArgumentIncorrect("Texte trop long "); // check if texte can fit in image or not
 		}
 		if (contientTag(pixels)) {
-			throw new IncorrectArgument("L'image contient deja un message"); // verifier si limage contient deja un
+			throw new ArgumentIncorrect("L'image contient deja un message"); // verifier si limage contient deja un
 																				// message cache
 		}
 
@@ -74,9 +74,9 @@ public class Steganographie {
 		System.out.println("Image crée avec succes ");
 	}
 
-	public static StringBuilder extraireTexte(BufferedImage image) throws IncorrectArgument {
+	public static StringBuilder extraireTexte(BufferedImage image) throws ArgumentIncorrect {
 		if (!contientTag(image)) { // si ya pas TAG ya pas de message
-			throw new IncorrectArgument("la photo ne contient pas de message caché ");
+			throw new ArgumentIncorrect("la photo ne contient pas de message caché ");
 		}
 
 		StringBuilder texte = new StringBuilder();

@@ -12,13 +12,13 @@ public class Main {
 		int argslength = args.length;
 		try {
 			if (argslength == 0) {
-				throw new IncorrectArgument("Pas d'arguments. -h ou --help pour afficher l'aide.\n");
+				throw new ArgumentIncorrect("Pas d'arguments. -h ou --help pour afficher l'aide.\n");
 			}
 			switch (args[0]) {
 				case "-h":
 				case "--help":
 					if (argslength > 1) {
-						throw new IncorrectArgument("pas d'arguments avec le -h");
+						throw new ArgumentIncorrect("pas d'arguments avec le -h");
 					}
 					System.out.println("Utilisation : java -jar cli.jar [OPTIONS]\n"
 							+ "\n"
@@ -43,7 +43,7 @@ public class Main {
 				case "-f":
 				case "--file":
 					if (argslength < 2) {
-						throw new IncorrectArgument("Missing argument [1] : <fichier>");
+						throw new ArgumentIncorrect("Missing argument [1] : <fichier>");
 					}
 
 					File fichier = new File(args[1]);
@@ -52,7 +52,7 @@ public class Main {
 					}
 
 					if (!fichier.isFile()) {
-						throw new IncorrectArgument(args[1] + "n'est pas un fichier.");
+						throw new ArgumentIncorrect(args[1] + "n'est pas un fichier.");
 					}
 
 					if (!verifierType.checkSignature(fichier)) {
@@ -74,31 +74,31 @@ public class Main {
 							case "-d":
 							case "--dossier":
 							case "--directory":
-								throw new IncorrectArgument(
+								throw new ArgumentIncorrect(
 										"Les options -f et -d ne peuvent pas être utilisées ensemble.");
 
 							case "-s":
 
 								if (argslength < 4) {
-									throw new IncorrectArgument("Missing argument [3] : <Texte a cacher>");
+									throw new ArgumentIncorrect("Missing argument [3] : <Texte a cacher>");
 								}
 								if (argslength > 4) {
-									throw new IncorrectArgument("more arguments than needed");
+									throw new ArgumentIncorrect("more arguments than needed");
 								}
 
 								String texte = args[3]; // texte a cacher
 								if (texte.isEmpty()) {
-									throw new IncorrectArgument("Le texte a cacher est vide");
+									throw new ArgumentIncorrect("Le texte a cacher est vide");
 								}
 
 								if (texte.chars().anyMatch(c -> c > 127)) {
-									throw new IncorrectArgument("Texte non ASCII Standard");
+									throw new ArgumentIncorrect("Texte non ASCII Standard");
 								}
 
 								BufferedImage pixels = MetadonneesExtractor.lireImage(fichier);
 
 								if (!pixels.getColorModel().hasAlpha()) {
-									throw new IncorrectArgument(
+									throw new ArgumentIncorrect(
 											" L'image " + args[1] + " n'as pas de composant ALPHA ");
 
 								}
@@ -112,14 +112,14 @@ public class Main {
 
 							case "-e":
 								if (args.length > 3) {
-									throw new IncorrectArgument("Cette option ne permet pas de dissimuler un message");
+									throw new ArgumentIncorrect("Cette option ne permet pas de dissimuler un message");
 								}
 								System.out.println("Le message caché : " + Steganographie.extraireTexte(bufferedimage));
 
 								break;
 
 							default:
-								throw new IncorrectArgument("Option inconnue :" + args[2]);
+								throw new ArgumentIncorrect("Option inconnue :" + args[2]);
 						}
 					}
 
@@ -129,29 +129,29 @@ public class Main {
 				case "--dossier":
 				case "--directory":
 					if (argslength < 2) {
-						throw new IncorrectArgument("Missing argument [1] : <file>");
+						throw new ArgumentIncorrect("Missing argument [1] : <file>");
 					}
 					if (argslength > 2) {
 						if (args[2].equals("-f") || args[2].equals("--fichier") || args[2].equals("--file")) {
-							throw new IncorrectArgument("Les options -f et -d ne peuvent pas être utilisées ensemble.");
+							throw new ArgumentIncorrect("Les options -f et -d ne peuvent pas être utilisées ensemble.");
 						}
-						throw new IncorrectArgument("more aguments that needed	");
+						throw new ArgumentIncorrect("more aguments that needed	");
 					}
 
 					File dossier = new File(args[1]);
 					if (!dossier.exists() || !dossier.isDirectory()) {
-						throw new IncorrectArgument("Argument non valide.");
+						throw new ArgumentIncorrect("Argument non valide.");
 					}
 					Explorer.recExplorer(dossier);
 					break;
 
 				default:
-					throw new IncorrectArgument("Option inconnue :" + args[0]);
+					throw new ArgumentIncorrect("Option inconnue :" + args[0]);
 
 			}
 		}
 
-		catch (IncorrectArgument e) {
+		catch (ArgumentIncorrect e) {
 			System.err.println("Erreur : " + e.getMessage());
 			System.exit(1);
 		} catch (ImageProcessingException e) {
