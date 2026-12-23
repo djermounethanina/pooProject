@@ -160,8 +160,7 @@ public class Main {
 			System.err.println("Erreur : " + e.getMessage());
 			System.exit(1);
 		} catch (RuntimeException e) {
-			String detail = (e.getMessage() != null) ? e.getMessage() : e.getClass().getSimpleName();
-			System.err.println("Erreur inattendue : " + detail);
+			System.out.println("Erreur : " + e.getMessage());
 			System.exit(1);
 		}
 
