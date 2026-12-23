@@ -3,15 +3,15 @@ package FILTRE;
 import java.io.*;
 import java.util.*;
 
-public class verifierType {
+public class VerificateurType {
 
 	public static String detecterType(File fichier) throws IOException {
 		if (fichier == null || !fichier.isFile() || fichier.length() < 8) {
 			return null;
 		}
 
-		try (FileInputStream reader = new FileInputStream(fichier)) {
-			byte[] octetsSignes = reader.readNBytes(8);
+		try (FileInputStream lecteur = new FileInputStream(fichier)) {
+			byte[] octetsSignes = lecteur.readNBytes(8);
 			if (octetsSignes.length < 8) {
 				return null;
 			}
@@ -21,24 +21,24 @@ public class verifierType {
 				octetsNonSignes[i] = octetsSignes[i] & 0xFF;
 			}
 
-			int[] jpgSignature = new int[] { 0xFF, 0xD8, 0xFF };
-			int[] pngSignature = new int[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
+			int[] signatureJpg = new int[] { 0xFF, 0xD8, 0xFF };
+			int[] signaturePng = new int[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
 
-			if (Arrays.equals(octetsNonSignes, 0, jpgSignature.length, jpgSignature, 0, jpgSignature.length)) {
+			if (Arrays.equals(octetsNonSignes, 0, signatureJpg.length, signatureJpg, 0, signatureJpg.length)) {
 				return "JPG";
 			}
-			if (Arrays.equals(octetsNonSignes, 0, pngSignature.length, pngSignature, 0, pngSignature.length)) {
+			if (Arrays.equals(octetsNonSignes, 0, signaturePng.length, signaturePng, 0, signaturePng.length)) {
 				return "PNG";
 			}
 			return null;
 		}
 	}
 
-	public static boolean checkSignature(File fichier) throws IOException {
+	public static boolean verifierSignature(File fichier) throws IOException {
 		return detecterType(fichier) != null;
 	}
 
-	public static boolean checkExtension(File fichier) {
+	public static boolean verifierExtension(File fichier) {
 		String nomFichier = fichier.getName().toLowerCase();
 		int indicePoint = nomFichier.lastIndexOf('.');
 		if (indicePoint == -1) {
@@ -49,20 +49,20 @@ public class verifierType {
 		return extension.equals("jpg") || extension.equals("jpeg") || extension.equals("png");
 	}
 
-	public static boolean matchExtensionSignature(File fichier) throws IOException {
+	public static boolean correspondanceExtensionSignature(File fichier) throws IOException {
 		String typeReel = detecterType(fichier);
-		if (typeReel == null || !checkExtension(fichier)) {
+		if (typeReel == null || !verifierExtension(fichier)) {
 			return false;
 		}
 
 		String nomFichier = fichier.getName().toLowerCase();
-		String ext = nomFichier.substring(nomFichier.lastIndexOf('.') + 1);
+		String extension = nomFichier.substring(nomFichier.lastIndexOf('.') + 1);
 
 		if (typeReel.equals("PNG")) {
-			return ext.equals("png");
+			return extension.equals("png");
 		}
 		if (typeReel.equals("JPG")) {
-			return ext.equals("jpg") || ext.equals("jpeg");
+			return extension.equals("jpg") || extension.equals("jpeg");
 		}
 		return false;
 	}
