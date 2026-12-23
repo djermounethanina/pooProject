@@ -1,7 +1,6 @@
 package CLI;
 import com.drew.imaging.ImageProcessingException;
 import METADONNEES.* ;
-import METADONNEES.Image;
 import STEG.Steganographie;
 import FILTRE.* ;
 import java.io.* ;
@@ -18,12 +17,13 @@ public class Main {
 	        	
 				case "-h" : 
 	        	case "--help" :
+					if (argslength > 1) {throw new IncorrectArgument("pas d'arguments avec le -h") ;}
 	        		System.out.println("Utilisation : java -jar cli.jar [OPTIONS]\n"
 	        			        + "\n"
 	        			        + "Options :\n"
 	        			        + "  -h, --help \t \t Affiche l'aide.\n"
 	        			        + "  -f or --fichier \t \t   Analyse un fichier image (PNG ou JPEG).\n"
-	        			        + "  -d or -dossier  \t \t  Analyse toutes les images d'un dossier et de ses sous-dossiers.\n"
+	        			        + "  -d or --dossier  \t \t  Analyse toutes les images d'un dossier et de ses sous-dossiers.\n"
 	        			        + "  -s \"<texte>\" \t \t   Avec -f : cache le texte dans l'image.\n"
 	        			        + "  \t \t \t \t   Autorisés : a-z, A-Z, 0-9, espace et ponctuation ASCII.\n"
 	        			        + "  \t \t \t \t   Interdits : accents (é, à, ç...), €, emojis.\n"
@@ -64,6 +64,8 @@ public class Main {
 	        			case "-s" : 
 	        				
 	        				if (argslength <4) {throw new IncorrectArgument("Missing argument [3] : <Texte a cacher>") ;}
+							if (argslength >4) {throw new IncorrectArgument("more arguments than needed") ;}
+
 	        				String texte = args[3] ; // texte a cacher
 	        				if (texte.isEmpty()) {
 	        				    throw new IncorrectArgument("Le texte a cacher est vide");} // verifier que texte n'est pas vide
@@ -95,16 +97,14 @@ public class Main {
 	     	        	     
 	        		}
 	        	}
-	        		
-	        		
-	        		
-	        		
-	        		
+
 	        		break;
 
 				case "-d" :
 				case "--dossier" :
 					if (argslength <2) {throw new IncorrectArgument("Missing argument [1] : <file>") ;}
+					if (argslength >2) {throw new IncorrectArgument("more aguments that needed	") ;}
+
 					File dossier = new File(args[1]);
 					if (!dossier.exists() || !dossier.isDirectory()) {
 				            throw new IncorrectArgument("Argument non valide.");
@@ -114,14 +114,14 @@ public class Main {
 				
 	        	    
 	        	default : 
-	        		throw new IncorrectArgument("Option inconnue :" + args[0]); // option hors les 3 ou utulisateur tape rien du tout 
+	        		throw new IncorrectArgument("Option inconnue :" + args[0]);
 	        	
 	        	
 		}}
 		
-		catch (IncorrectArgument e) {System.err.println("Erreur : " + e.getMessage());e.printStackTrace();} 
-		catch (ImageProcessingException e) {System.err.println("Erreur : Probleme d'analyse des metadonnees de l'image "); e.printStackTrace();}
-		catch (IOException e){System.err.println("Erreur : "+ e.getMessage());e.printStackTrace();} 
+		catch (IncorrectArgument e) {System.err.println("Erreur : " + e.getMessage());} 
+		catch (ImageProcessingException e) {System.err.println("Erreur : Probleme d'analyse des metadonnees de l'image ");}
+		catch (IOException e){System.err.println("Erreur : "+ e.getMessage());} }
 
 
-}}
+}
