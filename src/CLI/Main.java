@@ -11,21 +11,15 @@ public class Main {
 	public static void main(String[] args) {
 		int argslength = args.length;
 		try {
-			// 0 arguments
 			if (argslength == 0) {
 				throw new IncorrectArgument("Pas d'arguments. -h ou --help pour afficher l'aide.\n");
 			}
-			// !0 arguments
-			// check arg[0] :
 			switch (args[0]) {
-				// les arguments sont stricts. plus ou moins sends l'erreur
 				case "-h":
 				case "--help":
-					// -h followed by nothing
 					if (argslength > 1) {
 						throw new IncorrectArgument("pas d'arguments avec le -h");
 					}
-					// print the help message
 					System.out.println("Utilisation : java -jar cli.jar [OPTIONS]\n"
 							+ "\n"
 							+ "Options :\n"
@@ -48,23 +42,18 @@ public class Main {
 
 				case "-f":
 				case "--fichier":
-					// -f seulement >> missing file to execute on
 					if (argslength < 2) {
 						throw new IncorrectArgument("Missing argument [1] : <fichier>");
 					}
 
-					// associer File fichier à l'arg[1]>>
 					File fichier = new File(args[1]);
-					// if non existant>>
 					if (!fichier.exists()) {
 						throw new FileNotFoundException("Le fichier n'existe pas : " + args[1] + ".");
 					}
 
-					// if not a file >>
 					if (!fichier.isFile()) {
 						throw new IncorrectArgument(args[1] + "n'est pas un fichier.");
 					}
-
 
 					if (!verifierType.checkSignature(fichier)) {
 						throw new IOException(args[1] + "Type de fichier non supporté. Expected <png, jpg, jpeg>)");
@@ -100,25 +89,22 @@ public class Main {
 								String texte = args[3]; // texte a cacher
 								if (texte.isEmpty()) {
 									throw new IncorrectArgument("Le texte a cacher est vide");
-								} // verifier que texte n'est pas vide
+								}
 
 								if (texte.chars().anyMatch(c -> c > 127)) {
 									throw new IncorrectArgument("Texte non ASCII Standard");
-								} // verifier que texte respects the rules cad ASCII STANDARD ONLY
-
-								BufferedImage pixels = MetadonneesExtractor.lireImage(fichier); // image => Grille de
-																								// pixels
-								if (!pixels.getColorModel().hasAlpha()) {
-									throw new IncorrectArgument(
-											" L'image " + args[1] + " n'as pas de composant ALPHA "); // verification de
-																										// l'existence
-																										// de la
-																										// composante
-																										// alpha
 								}
 
-								BufferedImage NvPixels = Steganographie.cacherTexte(pixels, texte); // nouvelle image +
-																									// message caché
+								BufferedImage pixels = MetadonneesExtractor.lireImage(fichier);
+
+								if (!pixels.getColorModel().hasAlpha()) {
+									throw new IncorrectArgument(
+											" L'image " + args[1] + " n'as pas de composant ALPHA ");
+
+								}
+
+								BufferedImage NvPixels = Steganographie.cacherTexte(pixels, texte);
+
 								File imageCree = new File("codedPictures/imageChiffré.png");
 								Steganographie.creerImagePng(NvPixels, imageCree);
 
@@ -133,8 +119,7 @@ public class Main {
 								break;
 
 							default:
-								throw new IncorrectArgument("Option inconnue :" + args[2]); // option hors les 2
-
+								throw new IncorrectArgument("Option inconnue :" + args[2]);
 						}
 					}
 
