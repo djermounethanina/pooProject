@@ -13,7 +13,7 @@ import com.drew.lang.GeoLocation;
 import java.util.Locale;
 
 public class MetadonneesExtractor {
-	
+	// code code
 	public static BufferedImage lireImage(File fichier) throws IOException {
 	    BufferedImage bufferedimage = ImageIO.read(fichier);
 	    if (bufferedimage == null) {

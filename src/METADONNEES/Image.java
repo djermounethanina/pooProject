@@ -13,6 +13,9 @@ public class Image {
 	
 	public Image() {}
 
+	// help one
+
+
 	public Image(long taille, int hauteurImage,int largeurImage,String marqueCamera,String modeleCamera,String latitude, String longitude) {
 		this.taille = taille;
 		this.hauteurImage = hauteurImage ;
