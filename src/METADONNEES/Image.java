@@ -4,10 +4,10 @@ public class Image {
 	private long taille;
 	private int hauteurImage;
 	private int largeurImage;
-	private String marqueCamera;
-	private String modeleCamera;
-	private String latitude;
-	private String longitude;
+	private String marqueCamera = "inconnu";
+	private String modeleCamera = "inconnu";
+	private String latitude = "inconnu";
+	private String longitude = "inconnu";
 
 	public Image() {
 	}
@@ -84,6 +84,10 @@ public class Image {
 	}
 
 	public String getCoordonneesGps() {
+		if (this.latitude == null || this.longitude == null
+				|| this.latitude.equals("inconnu") || this.longitude.equals("inconnu")) {
+			return "inconnu";
+		}
 		return this.latitude + ", " + this.longitude;
 	}
 

@@ -43,8 +43,8 @@ public class MetadonneesExtractor {
 			modele = exifDir.getString(ExifIFD0Directory.TAG_MODEL);
 		}
 
-		image.setMarqueCamera((marque != null && !marque.isBlank()) ? marque : "inconnu");
-		image.setModeleCamera((modele != null && !modele.isBlank()) ? modele : "inconnu");
+		image.setMarqueCamera((marque != null && !marque.isBlank()) ? marque.trim() : "inconnu");
+		image.setModeleCamera((modele != null && !modele.isBlank()) ? modele.trim() : "inconnu");
 
 		GpsDirectory gpsDir = metadonneesFichier.getFirstDirectoryOfType(GpsDirectory.class);
 		GeoLocation loc = (gpsDir != null) ? gpsDir.getGeoLocation() : null;
