@@ -1,24 +1,21 @@
 package METADONNEES;
 
 import java.io.* ;
-import com.drew.imaging.ImageProcessingException;
-
 import javax.imageio.ImageIO ;
 import java.awt.image.BufferedImage;
-// data-extractor 
+import java.util.Locale;
+
+import com.drew.imaging.ImageProcessingException;
 import com.drew.imaging.ImageMetadataReader;
 import com.drew.metadata.Metadata;
-import com.drew.metadata.exif.*; // repertoires de toute les metadonnes exif
+import com.drew.metadata.exif.*;
 import com.drew.lang.GeoLocation;
-import java.util.Locale;
 
 public class MetadonneesExtractor {
 	// code code
 	public static BufferedImage lireImage(File fichier) throws IOException {
 	    BufferedImage bufferedimage = ImageIO.read(fichier);
-	    if (bufferedimage == null) {
-	        throw new IOException("Unreadable file : " + fichier.getName());
-	    }
+	    if (bufferedimage == null) {throw new IOException("Unreadable file : " + fichier.getName());}
 	    return bufferedimage;
 	}
 	
@@ -29,14 +26,12 @@ public class MetadonneesExtractor {
 		Image image = new Image(largeur,hauteur);
 		image.setTaille(fichier.length());
 
-		return image ;
-	}
+		return image ;}
 	
 
 	public static void extraireMetadataExif (File fichier, Image image) throws IOException,ImageProcessingException {
 
-		Metadata metadonneesFichier = ImageMetadataReader.readMetadata(fichier); // lance la imageProcessingException 
-
+		Metadata metadonneesFichier = ImageMetadataReader.readMetadata(fichier);
 		ExifIFD0Directory exifDir = metadonneesFichier.getFirstDirectoryOfType(ExifIFD0Directory.class);
 
 		if (exifDir != null) {

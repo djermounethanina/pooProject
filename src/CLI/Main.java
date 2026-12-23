@@ -5,14 +5,11 @@ import METADONNEES.Image;
 import STEG.Steganographie;
 import FILTRE.* ;
 import java.io.* ;
-import javax.imageio.* ;
 import java.awt.image.BufferedImage;
 
 public class Main {
 	public static void main(String[] args) {
 		int argslength = args.length ;
-
-		// java type shit
 		try {
 			if (argslength == 0) {
 				throw new IncorrectArgument("Pas d'arguments. -h ou --help pour afficher l'aide.\n");}
@@ -25,8 +22,8 @@ public class Main {
 	        			        + "\n"
 	        			        + "Options :\n"
 	        			        + "  -h, --help \t \t Affiche l'aide.\n"
-	        			        + "  -f or --file <fichier> \t \t   Analyse un fichier image (PNG ou JPEG).\n"
-	        			        + "  -d or -dir or --directory <dossier>  \t \t  Analyse toutes les images d'un dossier et de ses sous-dossiers.\n"
+	        			        + "  -f or --fichier \t \t   Analyse un fichier image (PNG ou JPEG).\n"
+	        			        + "  -d or -dossier  \t \t  Analyse toutes les images d'un dossier et de ses sous-dossiers.\n"
 	        			        + "  -s \"<texte>\" \t \t   Avec -f : cache le texte dans l'image.\n"
 	        			        + "  \t \t \t \t   Autorisés : a-z, A-Z, 0-9, espace et ponctuation ASCII.\n"
 	        			        + "  \t \t \t \t   Interdits : accents (é, à, ç...), €, emojis.\n"
@@ -42,6 +39,7 @@ public class Main {
 	        	break;
 	        		
 	        	case "-f" :
+				case "--fichier" :
 					if (argslength <2) {throw new IncorrectArgument("Missing argument [1] : <fichier>") ;}
 
 					File fichier = new File(args[1]) ;
@@ -50,8 +48,8 @@ public class Main {
 	        		
 	        		if (!fichier.isFile()) {throw new IncorrectArgument(args[1] + "n'est pas un fichier.");}
 	        		
-	        		if (!MimeTypeChecker.checkSignature(fichier)) {throw new IOException(args[1] + "Type de fichier non supporté. Expected <png, jpg, jpeg>)");} // mettre la checkSignature en avant
-	        		if(!MimeTypeChecker.checkExtension(fichier)){
+	        		if (!verifierType.checkSignature(fichier)) {throw new IOException(args[1] + "Type de fichier non supporté. Expected <png, jpg, jpeg>)");} // mettre la checkSignature en avant
+	        		if(!verifierType.checkExtension(fichier)){
 	        			System.out.println("Extension de l'image" + args[1] + " est incorrect"); // si extension incorrecte mais image valide 
 	        		}
 	        		BufferedImage bufferedimage = MetadonneesExtractor.lireImage(fichier) ;
@@ -105,9 +103,10 @@ public class Main {
 	        		break;
 
 				case "-d" :
+				case "--dossier" :
 					if (argslength <2) {throw new IncorrectArgument("Missing argument [1] : <file>") ;}
 					File dossier = new File(args[1]);
-					if (dossier == null || !dossier.exists() || !dossier.isDirectory()) {
+					if (!dossier.exists() || !dossier.isDirectory()) {
 				            throw new IncorrectArgument("Argument non valide.");
 				    }
 					Explorer.recExplorer(dossier);
@@ -120,7 +119,6 @@ public class Main {
 	        	
 		}}
 		
-		catch(ArrayIndexOutOfBoundsException e) {System.err.println("Erreur :"+ e.getMessage());e.printStackTrace(); }
 		catch (IncorrectArgument e) {System.err.println("Erreur : " + e.getMessage());e.printStackTrace();} 
 		catch (ImageProcessingException e) {System.err.println("Erreur : Probleme d'analyse des metadonnees de l'image "); e.printStackTrace();}
 		catch (IOException e){System.err.println("Erreur : "+ e.getMessage());e.printStackTrace();} 

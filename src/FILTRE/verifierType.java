@@ -3,15 +3,11 @@ package FILTRE;
 import java.io.* ;
 import java.util.*;
 
-public class MimeTypeChecker {
+public class verifierType {
 
 	public static boolean checkExtension(File fichier){
 		String nomFichier = fichier.getName().toLowerCase() ;
 		int indicePoint = nomFichier.lastIndexOf('.') ;
-
-		// indide i =? 0
-		// if (indicePoint <= 0 ) { // indide i =? 0
-		//	return false ;}
 
 		if (indicePoint == -1 ) {
 			return false ;}

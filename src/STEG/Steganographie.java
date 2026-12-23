@@ -4,8 +4,6 @@ import javax.imageio.* ;
 import java.awt.image.* ;
 import java.io.* ; 
 
-
-
 public class Steganographie {
 
 	public static final String TAG = "TAG" ; // notre tag 
@@ -123,7 +121,4 @@ public class Steganographie {
 	      }  
 		return true ;
 	}
-	
-		
-
 }
