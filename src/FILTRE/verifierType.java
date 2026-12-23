@@ -41,7 +41,6 @@ public class verifierType {
 	public static boolean checkExtension(File fichier) {
 		String nomFichier = fichier.getName().toLowerCase();
 		int indicePoint = nomFichier.lastIndexOf('.');
-		// filename starts with "." or has no "."
 		if (indicePoint == -1) {
 			return false;
 		}
