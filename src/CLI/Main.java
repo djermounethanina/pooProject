@@ -52,13 +52,8 @@ public class Main {
 					if (argslength < 2) {
 						throw new IncorrectArgument("Missing argument [1] : <fichier>");
 					}
-					// -f + fichier + .. >> extra arguments to handle
 
-					if (argslength > 2) {
-						throw new IncorrectArgument("More arguments than needed");
-					}
 					// associer File fichier à l'arg[1]>>
-
 					File fichier = new File(args[1]);
 					// if non existant>>
 					if (!fichier.exists()) {
