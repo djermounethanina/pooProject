@@ -64,7 +64,7 @@ public class Explorer {
             } else if (element.isFile()) {
                 try {
                     if (verifierType.checkSignature(element)) {
-                        if (!verifierType.extensionMatchesSignature(element)) {
+                        if (!verifierType.matchExtensionSignature(element)) {
                             System.err.println("Avertissement : l'extension de " + element.getName()
                                     + " ne correspond pas à son format réel.");
                         }

@@ -70,11 +70,11 @@ public class Main {
 						throw new IncorrectArgument(args[1] + "n'est pas un fichier.");
 					}
 
-					
+
 					if (!verifierType.checkSignature(fichier)) {
 						throw new IOException(args[1] + "Type de fichier non supporté. Expected <png, jpg, jpeg>)");
 					} // mettre la checkSignature en avant
-					if (!verifierType.extensionMatchesSignature(fichier)) {
+					if (!verifierType.matchExtensionSignature(fichier)) {
 						System.err.println("Extension de l'image " + args[1] + " est incorrecte");
 					}
 
