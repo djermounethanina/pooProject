@@ -24,7 +24,7 @@ public class Main {
 							+ "\n"
 							+ "Options :\n"
 							+ "  -h, --help \t \t Affiche l'aide.\n"
-							+ "  -f or --fichier \t \t   Analyse un fichier image (PNG ou JPEG).\n"
+							+ "  -f or --file \t \t   Analyse un fichier image (PNG ou JPEG).\n"
 							+ "  -d or --dossier  \t \t  Analyse toutes les images d'un dossier et de ses sous-dossiers.\n"
 							+ "  -s \"<texte>\" \t \t   Avec -f : cache le texte dans l'image.\n"
 							+ "  \t \t \t \t   Autorisés : a-z, A-Z, 0-9, espace et ponctuation ASCII.\n"
@@ -41,7 +41,7 @@ public class Main {
 					break;
 
 				case "-f":
-				case "--fichier":
+				case "--file":
 					if (argslength < 2) {
 						throw new IncorrectArgument("Missing argument [1] : <fichier>");
 					}
