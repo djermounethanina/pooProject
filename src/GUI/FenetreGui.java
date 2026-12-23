@@ -1,5 +1,6 @@
 package GUI ;
 
+// suck my balls 
 import javax.swing.* ;
 import java.awt.* ; 
 import java.awt.event.*; // pour les classes anonymes des listeners 

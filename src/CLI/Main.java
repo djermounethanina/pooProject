@@ -11,6 +11,8 @@ import java.awt.image.BufferedImage;
 public class Main {
 	public static void main(String[] args) {
 		int argslength = args.length ;
+
+		// java type shit
 		try {
 			if (argslength == 0) {
 				throw new IncorrectArgument("Pas d'arguments. -h ou --help pour afficher l'aide.\n");}
