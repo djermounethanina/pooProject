@@ -4,7 +4,6 @@ import METADONNEES.* ;
 import STEG.Steganographie;
 import FILTRE.* ;
 import java.io.* ;
-import javax.imageio.* ;
 import java.awt.image.BufferedImage;
 
 public class Main {
