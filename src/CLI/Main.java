@@ -40,7 +40,6 @@ public class Main {
 					break;
 
 				case "-f":
-				case "--file":
 					if (nbArguments < 2) {
 						throw new ArgumentIncorrect("Argument manquant [1] : <fichier>");
 					}
@@ -124,8 +123,6 @@ public class Main {
 					break;
 
 				case "-d":
-				case "--dossier":
-				case "--directory":
 					if (nbArguments < 2) {
 						throw new ArgumentIncorrect("Argument manquant [1] : <dossier>");
 					}
