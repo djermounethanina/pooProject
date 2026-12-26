@@ -21,10 +21,13 @@ public class FenetreGui {
 	
 	// mettre les pannels
 	PanneauBarreHaut barre = new PanneauBarreHaut(fenetrePrincipale) ;
-	fenetrePrincipale.add(barre,BorderLayout.NORTH );
 	PanneauAffichage affichage = new PanneauAffichage(fenetrePrincipale);
+	PanneauCentre centre = new PanneauCentre(fenetrePrincipale) ;
+	// mettre le layout
+	fenetrePrincipale.add(barre,BorderLayout.NORTH );
 	fenetrePrincipale.add(affichage,BorderLayout.EAST);
-	
+	fenetrePrincipale.add(centre,BorderLayout.CENTER);
+
 	fenetrePrincipale.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // arrête tout le programme apres que l'utilisateur clique sur exit, "JFrame.EXIT_ON_CLOSE" est une constante ou : c'est juste un nombre qui sert d'étiquette qui indique à la fenêtre quoi faire quand l'utilisateur clique sur la croix justement
 	fenetrePrincipale.setVisible(true); // faire apparaitre la fenetre ( we usually put in the end because we need to finish all the configuration of the window before actually showing it )
 	

@@ -21,10 +21,13 @@ public class PanneauAffichage extends Panneau {
         infos = new JTextArea();
         infos.setEditable(false); // ici jtextarea nest pas modifiable on affiche juste 
         apercu.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));// Add border of 2 pixels thicnkness 
-        boutonCacher = new JButton("Cacher");
-        boutonExtraire = new JButton("Extraire");
 
+        boutonCacher = new JButton("Cacher");
+        boutonCacher.setBackground(Color.LIGHT_GRAY);
+        boutonExtraire = new JButton("Extraire");
+        boutonExtraire.setBackground(Color.LIGHT_GRAY);
         JPanel boutons = new JPanel() ; // creer un panel pour mettre les deux bouton car le BorderLayout accepte quun composant par area
+        boutons.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5)) ;
         boutons.add(boutonCacher);
         boutons.add(boutonExtraire);
 
