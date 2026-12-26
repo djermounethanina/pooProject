@@ -61,7 +61,7 @@ public class Main {
 					}
 
 					BufferedImage imageTampon = ExtracteurMetadonnees.lireImage(fichier);
-					Image image = ExtracteurMetadonnees.extraireDimensionsImage(imageTampon, fichier);
+					ImageMeta image = ExtracteurMetadonnees.extraireDimensionsImage(imageTampon, fichier);
 					ExtracteurMetadonnees.extraireMetadonneesExif(fichier, image);
 					System.out.println(image);
 

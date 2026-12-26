@@ -43,10 +43,6 @@ public class PanneauBarreHaut extends Panneau {
 	 ListenerRefresh();
 	}
 
-	public void afficherChemin(String texte) {
-        cheminRepertoire.setText(texte);  // pour afficher le chemin dossier actuel 
-     }
-
 	public void ListenerParcourir(){
 		ActionListener ListenerParcourir = new ActionListener(){ // declarer le listener du bouton parcourir
 			@Override 
@@ -66,6 +62,10 @@ public class PanneauBarreHaut extends Panneau {
 		};
 		boutonRefresh.addActionListener(ListenerRefresh);// brancher le bouton au listener
 	}
+
+	public void afficherChemin(String texte) {
+        cheminRepertoire.setText(texte);  // pour afficher le chemin dossier actuel 
+     }
 
 
 }

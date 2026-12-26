@@ -13,6 +13,7 @@ import java.awt.event.*;
 
 public class PanneauCentre extends Panneau {
     private JFrame fenetre ;
+    private PanneauAffichage affichage;
     private JButton boutonRepertoire ;
     private JButton boutonHistorique ;
     private ArrayList<File> chemins = new ArrayList<>(); // les chemins des fichiers dans le jpanel 
@@ -21,9 +22,10 @@ public class PanneauCentre extends Panneau {
 
 
 
-    public PanneauCentre(JFrame f){
+    public PanneauCentre(JFrame f,  PanneauAffichage affichage){
         super(); 
         this.fenetre = f;
+        this.affichage = affichage ;
 
         JPanel boutons = new JPanel() ;
         boutonRepertoire = new JButton("DOSSIER");
@@ -49,6 +51,7 @@ public class PanneauCentre extends Panneau {
 
         listenerRepertoire();
         listenerHistorique();
+        listenerSelection() ;
         
     }
 
@@ -76,19 +79,25 @@ public class PanneauCentre extends Panneau {
          ListSelectionListener ListenerSelection = new  ListSelectionListener() {
             @Override
             public void valueChanged( ListSelectionEvent event) {
-               int indiceImageSelectionne = liste.getSelectedIndex();
-               if (indiceImageSelectionne >= 0 ){ // cad que une image est selectionné dans la liste sinon -1
-                // afficher son nom dans panneau affichage 
-               }
+               if(!event.getValueIsAdjusting()){
+                 int indice = liste.getSelectedIndex();
+                 if (indice >= 0) { // -1 si rien n'est sélectionné
+                     File fichierSelectionne = chemins.get(indice);
+                     if (fichierSelectionne.isFile()) {
+                         affichage.afficherPhoto(fichierSelectionne);
+                         affichage.afficherInformations(fichierSelectionne);
+                        }              
+                    }
+                }
             }
-        };
-        liste.addListSelectionListener(ListenerSelection); // brancher le listener a la liste  
+        };    
+      liste.addListSelectionListener(ListenerSelection); // brancher le listener a la liste  
     }
 
     public ImageIcon creerIcone(File fichier) {
       try {
         Image grande = ImageIO.read(fichier); // lire limage 
-        return new ImageIcon(grande.getScaledInstance(90, 90, Image.SCALE_SMOOTH));// retricir et eclaircir limage icon avc L*H 90*90 (vu que lespace permit des cases c 100*100)
+        return new ImageIcon(grande.getScaledInstance(90, 90, Image.SCALE_SMOOTH));// retricir et eclaircir limage avc L*H 90*90 (vu que lespace permit des cases c 100*100) ensuite la transformer en icon 
     } catch (Exception e) {
         System.err.println("Image illisible : " + fichier.getName()) ; return null ; } // exception si on arrive pas a lire limage
      } // exception si on arrive pas a lire limage }

@@ -1,6 +1,6 @@
 package METADONNEES;
 
-public class Image {
+public class ImageMeta {
 	private long taille;
 	private int hauteurImage;
 	private int largeurImage;
@@ -9,10 +9,10 @@ public class Image {
 	private String latitude = "inconnu";
 	private String longitude = "inconnu";
 
-	public Image() {
+	public ImageMeta() {
 	}
 
-	public Image(long taille, int largeurImage, int hauteurImage, String marqueCamera, String modeleCamera,
+	public ImageMeta(long taille, int largeurImage, int hauteurImage, String marqueCamera, String modeleCamera,
 			String latitude, String longitude) {
 		this.taille = taille;
 		this.largeurImage = largeurImage;
@@ -23,12 +23,12 @@ public class Image {
 		this.longitude = longitude;
 	}
 
-	public Image(int largeurImage, int hauteurImage) {
+	public ImageMeta(int largeurImage, int hauteurImage) {
 		this.largeurImage = largeurImage;
 		this.hauteurImage = hauteurImage;
 	}
 
-	public Image(int largeurImage, int hauteurImage, String marqueCamera, String modeleCamera) {
+	public ImageMeta(int largeurImage, int hauteurImage, String marqueCamera, String modeleCamera) {
 		this.largeurImage = largeurImage;
 		this.hauteurImage = hauteurImage;
 		this.marqueCamera = marqueCamera;
@@ -92,11 +92,11 @@ public class Image {
 	}
 
 	public String toString() {
-		return "\nTaille : \t" + this.taille +
-				"\nHauteur :\t" + this.hauteurImage +
-				"\nLargeur :\t" + this.largeurImage +
-				"\nMarque Camera :\t" + this.marqueCamera +
-				"\nModele Camera :\t" + this.modeleCamera +
-				"\nCoordonnées GPS :\t Latitude " + this.latitude + "\tLongitude :" + this.longitude + "\n";
+		return "\nTaille : " + this.taille + " octets" +
+				"\nHauteur : " + this.hauteurImage + " pixels" +
+				"\nLargeur : " + this.largeurImage + " pixels" +
+				"\nMarque Camera : " + this.marqueCamera +
+				"\nModele Camera : " + this.modeleCamera +
+				"\nCoordonnées GPS :  Latitude " + this.latitude + " Longitude :" + this.longitude + "\n";
 	}
 }

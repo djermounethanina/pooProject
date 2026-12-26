@@ -43,7 +43,7 @@ public class Explorateur {
                         }
 
                         BufferedImage imageTampon = ExtracteurMetadonnees.lireImage(element);
-                        Image image = ExtracteurMetadonnees.extraireDimensionsImage(imageTampon, element);
+                        ImageMeta image = ExtracteurMetadonnees.extraireDimensionsImage(imageTampon, element);
                         ExtracteurMetadonnees.extraireMetadonneesExif(element, image);
 
                         System.out.println(element);

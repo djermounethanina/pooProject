@@ -21,17 +21,17 @@ public class ExtracteurMetadonnees {
 		return imageTampon;
 	}
 
-	public static Image extraireDimensionsImage(BufferedImage imageTampon, File fichier) {
+	public static ImageMeta extraireDimensionsImage(BufferedImage imageTampon, File fichier) {
 		int largeur = imageTampon.getWidth();
 		int hauteur = imageTampon.getHeight();
 
-		Image image = new Image(largeur, hauteur);
+		ImageMeta image = new ImageMeta(largeur, hauteur);
 		image.setTaille(fichier.length());
 
 		return image;
 	}
 
-	public static void extraireMetadonneesExif(File fichier, Image image) throws IOException, ImageProcessingException {
+	public static void extraireMetadonneesExif(File fichier, ImageMeta image) throws IOException, ImageProcessingException {
 		Metadata metadonneesFichier = ImageMetadataReader.readMetadata(fichier);
 		ExifIFD0Directory repertoireExif = metadonneesFichier.getFirstDirectoryOfType(ExifIFD0Directory.class);
 

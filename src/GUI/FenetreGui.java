@@ -28,7 +28,7 @@ public class FenetreGui {
 	// mettre les pannels
 	barre = new PanneauBarreHaut(this) ; 
 	affichage = new PanneauAffichage(fenetrePrincipale);
-	centre = new PanneauCentre(fenetrePrincipale) ;
+	centre = new PanneauCentre(fenetrePrincipale,affichage) ;
 	// mettre le layout
 	fenetrePrincipale.add(barre,BorderLayout.NORTH );
 	fenetrePrincipale.add(affichage,BorderLayout.EAST);
@@ -47,23 +47,24 @@ public class FenetreGui {
 	if (dossier.showOpenDialog(fenetrePrincipale) != JFileChooser.APPROVE_OPTION) { // showOpenDialog(fenetrePrincipale) : faire apparaitre la fenetre de selection
         return; // si JFileChooser.APPROVE_OPTION renvoie 0 c que l'utilisateur a annuler le choix
     }
-	try {
         File choisi = dossier.getSelectedFile(); // avoir le chemin du dossier choisi  
         if (!choisi.isDirectory() || !choisi.canRead()) { // cas ou ce nest pas un dossier ou on a pas pu le lire 
-            throw new IllegalArgumentException("Dossier illisible : " + choisi);
+             JOptionPane.showMessageDialog(fenetrePrincipale,"Dossier illisible : " + JOptionPane.ERROR_MESSAGE);
         }
 		dossierActuel = choisi ; // on mets a jour le dossierActuel
 		Refresh(); // mettre le chemin dans le jlabel et afficher les fichier
-	} catch (IllegalArgumentException e ){{ JOptionPane.showMessageDialog(fenetrePrincipale, e.getMessage());}}// une fenetre derreur saffiche 
- } 
+	}
+ 
 
  public void Refresh(){ 
 	barre.afficherChemin(dossierActuel.getAbsolutePath());
     centre.AfficherGrilleCentre(Explorateur.explorerDossierRecursivementGUI(dossierActuel));
  }
 
- public void AfficherFichier(){
-
+ public void AfficherInformationsFichier(){
+		//
  }
 
 }
+
+
