@@ -70,8 +70,6 @@ public class Main {
 						switch (args[2]) {
 
 							case "-d":
-							case "--dossier":
-							case "--directory":
 								throw new ArgumentIncorrect(
 										"Les options -f et -d ne peuvent pas être utilisées ensemble.");
 
@@ -137,7 +135,7 @@ public class Main {
 					if (!dossier.exists() || !dossier.isDirectory()) {
 						throw new ArgumentIncorrect("Argument non valide.");
 					}
-					Explorateur.explorerRecursivement(dossier);
+					Explorateur.explorerRecursivementCLI(dossier);
 					break;
 
 				default:
@@ -151,6 +149,9 @@ public class Main {
 			System.exit(1);
 		} catch (ImageProcessingException e) {
 			System.err.println("Erreur : Problème d'analyse des métadonnées de l'image : " + e.getMessage());
+			System.exit(1);
+		}catch (FileNotFoundException e){
+			System.err.println("Erreur : problemes de lecture " + e.getMessage());
 			System.exit(1);
 		} catch (IOException e) {
 			System.err.println("Erreur : " + e.getMessage());

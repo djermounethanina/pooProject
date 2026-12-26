@@ -23,7 +23,8 @@ public class PanneauBarreHaut extends Panneau {
 		boutonParcourir.setBackground(Color.LIGHT_GRAY); // couleur du button = gris 
 	 try {
    	 	Image grande = ImageIO.read(new File ("icons/refresh.png")); // lire l'image de type Image ( des pixels )
-    	Image petite = grande.getScaledInstance(40, -1, Image.SCALE_SMOOTH);// retricir et eclaircir la photo avec getScaledInstance()
+    	Image petite = grande.getScaledInstance(40, -1, Image.SCALE_SMOOTH);// retricir et eclaircir la photo avec getScaledInstance() ici on mets que la largeur=40 la hauteur c java de voir avc le bouton
+
 		ImageIcon icon = new ImageIcon(petite) ;// turn it to type ImageIcon qui est une image emballé pour l'afficher sur des composants Swing
     	boutonRefresh = new JButton(icon); // creer le button refresh 
 		boutonRefresh.setToolTipText("Refresh"); // le texte Recommencer s'affiche quand la souris passe au dessus du bouton 
@@ -43,7 +44,7 @@ public class PanneauBarreHaut extends Panneau {
 	}
 
 	public void afficherChemin(String texte) {
-        cheminRepertoire.setText(texte); 
+        cheminRepertoire.setText(texte);  // pour afficher le chemin dossier actuel 
      }
 
 	public void ListenerParcourir(){
@@ -63,7 +64,7 @@ public class PanneauBarreHaut extends Panneau {
 				fenetre.Refresh() ;
 			}
 		};
-		boutonRefresh.addActionListener(ListenerRefresh);
+		boutonRefresh.addActionListener(ListenerRefresh);// brancher le bouton au listener
 	}
 
 

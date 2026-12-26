@@ -4,6 +4,7 @@ import javax.swing.* ;
 import java.awt.* ; 
 import java.awt.event.*; // pour les classes anonymes des listeners 
 import java.io.File;
+import FILTRE.*;
 
 public class FenetreGui {
 	private JFrame fenetrePrincipale ;
@@ -39,9 +40,7 @@ public class FenetreGui {
 }
 
 // faut mettre les fonctions pour les fonctionnalitées de la gui ici , car tout les panneaux sont concernées et ils sont liés par ces fonctionnalitées 
-public void Refresh(){ // to continue here
 
-}
  public void Parcourir(){
 	JFileChooser dossier = new JFileChooser(dossierActuel); // on ouvre la fenetre de selection sur ce chemin
 	dossier.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY); // on selecte que les dossiers 
@@ -54,8 +53,17 @@ public void Refresh(){ // to continue here
             throw new IllegalArgumentException("Dossier illisible : " + choisi);
         }
 		dossierActuel = choisi ; // on mets a jour le dossierActuel
-		barre.afficherChemin(dossierActuel.getAbsolutePath()); // afficher le chemin complet du dossier
-		//Refresh();
+		Refresh(); // mettre le chemin dans le jlabel et afficher les fichier
 	} catch (IllegalArgumentException e ){{ JOptionPane.showMessageDialog(fenetrePrincipale, e.getMessage());}}// une fenetre derreur saffiche 
  } 
+
+ public void Refresh(){ 
+	barre.afficherChemin(dossierActuel.getAbsolutePath());
+    centre.AfficherGrilleCentre(Explorateur.explorerDossierRecursivementGUI(dossierActuel));
+ }
+
+ public void AfficherFichier(){
+
+ }
+
 }

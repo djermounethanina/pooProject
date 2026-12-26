@@ -2,7 +2,11 @@ package GUI;
 
 import java.io.File;
 import java.util.ArrayList;
+
+import javax.imageio.ImageIO;
 import javax.swing.* ;
+import javax.swing.event.*;
+
 import java.awt.*;
 import java.awt.event.*;
 
@@ -14,7 +18,6 @@ public class PanneauCentre extends Panneau {
     private ArrayList<File> chemins = new ArrayList<>(); // les chemins des fichiers dans le jpanel 
     private DefaultListModel<ImageIcon> fichiers; // creer la boite de donnees ou on aura les carrées (imageicon) des fichiers images a afficher dans la jpanel  
     private JList<ImageIcon> liste; //  la liste des carrées  (imageicon)
-    private JScrollPane defilement; // le cadre de defilement pour la boite des carrees si y'en a bcp
 
 
 
@@ -32,17 +35,16 @@ public class PanneauCentre extends Panneau {
 
         fichiers = new DefaultListModel<>(); // initilaiser une boite a données vide
         liste = new JList<>(fichiers); // intilaiser le composant ( liste ) qui contient la liste des fichiers , pour que les fichiers ajoutés a la boite s'affiche sur l'ecran
-        defilement = new JScrollPane(liste); // initilaiser le cadre de defilement
         liste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); // selectionner un element max a la fois  
 
         liste.setLayoutOrientation(JList.HORIZONTAL_WRAP); // mettre les elements de la liste de gauche a droite
         liste.setVisibleRowCount(-1); // -1 veut dire : ne fixe pas de nombre de lignes, mets autant de cases par ligne que la largeur le permet 
-        liste.setFixedCellWidth(115); // largeur des images carres
-        liste.setFixedCellHeight(100); // largeur des images carres
+        liste.setFixedCellWidth(100); // largeur des cases des images carres
+        liste.setFixedCellHeight(100); // largeur des cases des images carres
 
         
         add(boutons, BorderLayout.NORTH);
-        add(defilement, BorderLayout.CENTER);
+        add(new JScrollPane(liste), BorderLayout.CENTER); // on rajoute un cadre de defilement pour la boite des carrees si y'en a bcp
         
 
         listenerRepertoire();
@@ -50,7 +52,7 @@ public class PanneauCentre extends Panneau {
         
     }
 
-    private void listenerRepertoire() { // listener repertoire
+    public void listenerRepertoire() { // listener repertoire
         ActionListener ListenerRepertoire = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent event) {
@@ -60,7 +62,7 @@ public class PanneauCentre extends Panneau {
         };
     }
 
-    private void listenerHistorique() {
+    public void listenerHistorique() {
         ActionListener ListenerHistorique = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent event) {
@@ -70,14 +72,36 @@ public class PanneauCentre extends Panneau {
         };
     }
 
-     private void listenerSelection() {
-        ActionListener ListenerSelection = new ActionListener() {
+    public void listenerSelection() {
+         ListSelectionListener ListenerSelection = new  ListSelectionListener() {
             @Override
-            public void actionPerformed(ActionEvent event) {
-               // pour le fichier selectionne 
-               // 
+            public void valueChanged( ListSelectionEvent event) {
+               int indiceImageSelectionne = liste.getSelectedIndex();
+               if (indiceImageSelectionne >= 0 ){ // cad que une image est selectionné dans la liste sinon -1
+                // afficher son nom dans panneau affichage 
+               }
             }
         };
+        liste.addListSelectionListener(ListenerSelection); // brancher le listener a la liste  
+    }
+
+    public ImageIcon creerIcone(File fichier) {
+      try {
+        Image grande = ImageIO.read(fichier); // lire limage 
+        return new ImageIcon(grande.getScaledInstance(90, 90, Image.SCALE_SMOOTH));// retricir et eclaircir limage icon avc L*H 90*90 (vu que lespace permit des cases c 100*100)
+    } catch (Exception e) {
+        System.err.println("Image illisible : " + fichier.getName()) ; return null ; } // exception si on arrive pas a lire limage
+     } // exception si on arrive pas a lire limage }
+
+
+    public void AfficherGrilleCentre(ArrayList<File> images){
+        fichiers.clear();
+        chemins.clear(); // remettre a 0 la liste des chemins de fichiers et la boite de données ou on mets la jlist 
+        for (File image : images ) {
+        fichiers.addElement(creerIcone(image)); // on rajoute chaque fichier -> imageIcon a notre JListe pour quelle l'affiche 
+        chemins.add(image); // on remplie notre nouvelle liste de fichiers avec celle qu'on a recu de la fonction de recherche recursive
+    }
+
     }
 
 }
