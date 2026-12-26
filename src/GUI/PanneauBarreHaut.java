@@ -11,10 +11,10 @@ public class PanneauBarreHaut extends Panneau {
 	private JButton boutonParcourir ; 
 	private JLabel cheminRepertoire ;
 	private JButton boutonRefresh ; 
-	private JFrame fenetre;
+	private FenetreGui fenetre;
 
 
-	public PanneauBarreHaut(JFrame f){
+	public PanneauBarreHaut(FenetreGui f){
 		super(); 
 		this.fenetre = f ;
 		cheminRepertoire = new JLabel ("Aucun repertoire pour le moment", SwingConstants.CENTER); // creer le label au millieu 
@@ -39,25 +39,31 @@ public class PanneauBarreHaut extends Panneau {
 
 
 	 ListenerParcourir(); // brancher les deux listeners des boutons ( l'appel suffit c automatique )
-	 ListenerRefraichir();
+	 ListenerRefresh();
 	}
+
+	public void afficherChemin(String texte) {
+        cheminRepertoire.setText(texte); 
+     }
 
 	public void ListenerParcourir(){
 		ActionListener ListenerParcourir = new ActionListener(){ // declarer le listener du bouton parcourir
 			@Override 
-			public void actionPerformed(ActionEvent event){  // reecrire actionPeformed qui designe la reponse ou les instruction a faire lorsque le button associé a ce listener est cliqué 
-				//mettre la fonction Parcourir() avec la fenetre 
+			public void actionPerformed(ActionEvent event){  // reecrire actionPeformed qui designe la reponse ou les instruction a faire lorsque le button associé a ce listener est cliqué
+				fenetre.Parcourir(); 
 			}
 		};
+		boutonParcourir.addActionListener(ListenerParcourir); // brancher le bouton au listener
 	}
 	
-	public void ListenerRefraichir(){
-		ActionListener ListenerRefraichir = new ActionListener(){ // meme chose qu'avant
+	public void ListenerRefresh(){
+		ActionListener ListenerRefresh = new ActionListener(){ // meme chose qu'avant
 			@Override 
 			public void actionPerformed(ActionEvent event){
-				//mettre la fonction refraichir avc la fenetre
+				fenetre.Refresh() ;
 			}
 		};
+		boutonRefresh.addActionListener(ListenerRefresh);
 	}
 
 

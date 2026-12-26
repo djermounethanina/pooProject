@@ -155,8 +155,8 @@ public class Main {
 		} catch (IOException e) {
 			System.err.println("Erreur : " + e.getMessage());
 			System.exit(1);
-		} catch (RuntimeException e) {
-			System.out.println("Erreur : " + e.getMessage());
+		} catch (RuntimeException e) { // for what ?
+			System.err.println("Erreur : " + e.getMessage());
 			System.exit(1);
 		}
 
