@@ -22,7 +22,7 @@ public class PanneauAffichage extends Panneau {
 
     public PanneauAffichage(JFrame f ){
         super();
-        this.setPreferredSize(new Dimension(310, 0)) ;
+        this.setPreferredSize(new Dimension(330, 0)) ;
         this.fenetre = f ;
 
         apercu = new JLabel("Aucune image", SwingConstants.CENTER); // creer l'espace de l'apercu de la photo 
