@@ -12,7 +12,7 @@ import java.awt.event.*;
 
 
 public class PanneauCentre extends Panneau {
-    private JFrame fenetre ;
+    private FenetreGui fenetre ;
     private PanneauAffichage affichage;
     private JButton boutonRepertoire ;
     private JButton boutonHistorique ;
@@ -22,13 +22,13 @@ public class PanneauCentre extends Panneau {
 
 
 
-    public PanneauCentre(JFrame f,  PanneauAffichage affichage){
+    public PanneauCentre(FenetreGui f,  PanneauAffichage affichage){
         super(); 
         this.fenetre = f;
         this.affichage = affichage ;
 
         JPanel boutons = new JPanel() ;
-        boutonRepertoire = new JButton("DOSSIER");
+        boutonRepertoire = new JButton("REPERTOIRE");
         boutonRepertoire.setBackground(Color.LIGHT_GRAY);
         boutonHistorique = new JButton("HISTORIQUE");
         boutonHistorique.setBackground(Color.LIGHT_GRAY);
@@ -59,33 +59,33 @@ public class PanneauCentre extends Panneau {
         ActionListener ListenerRepertoire = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent event) {
-               // historiqueActif = false;
-               // actualiser();
+               fenetre.afficherDossier();
             }
         };
+        boutonRepertoire.addActionListener(ListenerRepertoire);// brancher le bouton au listener
     }
 
     public void listenerHistorique() {
         ActionListener ListenerHistorique = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent event) {
-               // historiqueActif = true;
-               // actualiser();
+               fenetre.afficherHistorique() ;
             }
         };
+        boutonHistorique.addActionListener(ListenerHistorique);// brancher le bouton au listener
     }
 
-    public void listenerSelection() {
+    public void listenerSelection() { // la reponse est laffichage dun contenue dans panneau affichage 
          ListSelectionListener ListenerSelection = new  ListSelectionListener() {
             @Override
             public void valueChanged( ListSelectionEvent event) {
-               if(!event.getValueIsAdjusting()){
+               if(!event.getValueIsAdjusting()){ // si le choix de selection est fait 
                  int indice = liste.getSelectedIndex();
                  if (indice >= 0) { // -1 si rien n'est sélectionné
                      File fichierSelectionne = chemins.get(indice);
                      if (fichierSelectionne.isFile()) {
-                         affichage.afficherPhoto(fichierSelectionne);
-                         affichage.afficherInformations(fichierSelectionne);
+                         affichage.afficherPhoto(fichierSelectionne); // affichage photo
+                         affichage.afficherInformations(fichierSelectionne); // affichage informations
                         }              
                     }
                 }
@@ -107,9 +107,12 @@ public class PanneauCentre extends Panneau {
         fichiers.clear();
         chemins.clear(); // remettre a 0 la liste des chemins de fichiers et la boite de données ou on mets la jlist 
         for (File image : images ) {
-        fichiers.addElement(creerIcone(image)); // on rajoute chaque fichier -> imageIcon a notre JListe pour quelle l'affiche 
-        chemins.add(image); // on remplie notre nouvelle liste de fichiers avec celle qu'on a recu de la fonction de recherche recursive
-    }
+           ImageIcon icone = creerIcone(image) ;// fichier -> imageIcon
+           if (icone != null) {
+             fichiers.addElement(icone);// on rajoute chaque imageIcon a notre JListe pour quelle l'affiche
+             chemins.add(image);// on remplie notre nouvelle liste de fichiers avec celle qu'on a recu de la fonction de recherche recursive
+            }  
+        }
 
     }
 

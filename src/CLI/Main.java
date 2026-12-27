@@ -100,8 +100,7 @@ public class Main {
 
 								BufferedImage nouveauxPixels = Steganographie.cacherTexte(pixels, texte);
 
-								File imageCreee = new File("codedPictures/imageChiffré.png");
-								Steganographie.creerImagePng(nouveauxPixels, imageCreee);
+                                Steganographie.creerImagePng(nouveauxPixels, fichier); // ecrire l'image codé , lui ecrire son nom , la mettre ou elle doit etre 
 
 								break;
 

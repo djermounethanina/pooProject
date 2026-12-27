@@ -14,6 +14,7 @@ public class FenetreGui {
 	private PanneauAffichage affichage ;
 	private PanneauCentre centre ;
 	private File dossierActuel = new File(".") ;
+	private boolean historiqueActif = false;
 
 	public FenetreGui(int l , int h ) { // constructeur pour intialiser notre gui 
 		fenetrePrincipale = new JFrame() ; 
@@ -28,8 +29,8 @@ public class FenetreGui {
 	// mettre les pannels
 	barre = new PanneauBarreHaut(this) ; 
 	affichage = new PanneauAffichage(fenetrePrincipale);
-	centre = new PanneauCentre(fenetrePrincipale,affichage) ;
-	// mettre le layout
+	centre = new PanneauCentre(this,affichage) ;
+	// mettre le layouts
 	fenetrePrincipale.add(barre,BorderLayout.NORTH );
 	fenetrePrincipale.add(affichage,BorderLayout.EAST);
 	fenetrePrincipale.add(centre,BorderLayout.CENTER);
@@ -57,13 +58,28 @@ public class FenetreGui {
  
 
  public void Refresh(){ 
-	barre.afficherChemin(dossierActuel.getAbsolutePath());
-    centre.AfficherGrilleCentre(Explorateur.explorerDossierRecursivementGUI(dossierActuel));
+	File dossier ;
+	if (historiqueActif){  // choisis le chemin du dossier historique vu que true 
+	  dossier = new File("ImageCodes"); // le chemin du dossieer historique qui est situé a la racine 
+	  dossier.mkdirs();              // le crée seulement s'il n'existe pas ( cad vide)	
+
+	}else{ // choisis le chemin du dossier actuel vu que false 
+		dossier = dossierActuel ;// le dossier quon a parcouru
+	  
+	}
+	barre.afficherChemin(dossier.getAbsolutePath()); // affiche le chemin dans jlabel 
+    centre.AfficherGrilleCentre(Explorateur.explorerDossierRecursivementGUI(dossier)); // affiche le contenue du dossier choisit 
  }
 
- public void AfficherInformationsFichier(){
-		//
- }
+ public void afficherDossier() { 
+	historiqueActif = false;   
+    Refresh();                  
+}
+
+ public void afficherHistorique() { 
+	historiqueActif = true;
+    Refresh();
+}
 
 }
 

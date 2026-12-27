@@ -66,13 +66,7 @@ public class Steganographie {
 
 	}
 
-	public static void creerImagePng(BufferedImage image, File nomFichier) throws IOException {
-		boolean creation = ImageIO.write(image, "png", nomFichier);
-		if (!creation) {
-			throw new IOException("creation de l'image impossible ");
-		}
-		System.out.println("Image crée avec succes ");
-	}
+	
 
 	public static StringBuilder extraireTexte(BufferedImage image) throws ArgumentIncorrect {
 		if (!contientTag(image)) { // si ya pas TAG ya pas de message
@@ -125,4 +119,23 @@ public class Steganographie {
 		}
 		return true;
 	}
-}
+
+
+    public static File creerImagePng(BufferedImage image, File nomFichier) throws IOException {
+		String nom = nomFichier.getName(); // le nom du fichier
+        int p = nom.lastIndexOf('.'); // index du "point" dans le nom du fichier
+         if (p > 0) { // si le fichier nas pas de point ou il commence avc un skip
+         nom = nom.substring(0, p ); // on garde que le nom du fichier sans extension
+          }
+        File dossierHistorique = new File("imageCodes"); // 
+        dossierHistorique.mkdirs(); // créé s'il n'existe pas ( premiere photo)
+        File imageCree = new File(dossierHistorique, nom + "Code.png"); // cree la nouvelle image codé (son nom et son chemin) 
+		boolean creation = ImageIO.write(image, "png", imageCree); //  creer le fichier
+		if (!creation) {
+			throw new IOException("creation de l'image impossible ");
+		}
+		System.out.println("Image crée avec succes ");
+		return imageCree ;
+	}
+
+}	
